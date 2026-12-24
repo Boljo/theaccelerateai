@@ -1,14 +1,14 @@
 ---
-title: "Open Weights and Prior Restraint"
-subtitle: "Publishing model weights and running math on your own hardware is speech."
+title: "Numbers Aren't Contraband"
+subtitle: "Washington tried treating algorithms like weapons in the 1990s and lost in court. Weights on your own chip are speech, not rented privileges."
 author: "Boljo"
 date: "2026-11-24"
 ---
 
-Strip away the mystique, and an open-weight model is just a file of numbers distilled from human writing, science, and code. Running it means multiplying your prompt against that file on silicon you own.
+An open-weight model is a large file of numbers. Nothing else. Download it, type a prompt, and the silicon on your desk multiplies those numbers together offline, with nobody watching over your shoulder.
 
-Washington tried to outlaw math once before. In the 1990s, federal agencies classified strong encryption as a munition to stop researchers from posting code online. Courts struck the ban down in *Bernstein v. United States*: code is speech, and licensing it in advance is unconstitutional prior restraint.
+Washington tried banning math once before. In the 1990s, federal agencies placed strong encryption on the munitions list alongside artillery, threatening researchers with arms-trafficking charges for posting code online. Federal courts struck the ban down in *Bernstein v. United States*. Source code is speech. Making citizens ask permission before publishing it is unconstitutional prior restraint.
 
-Critics complain that once weights are public, no regulator can recall them or push behavioral edits later. Good — a book on your shelf cannot be silently rewritten overnight when politics shift, either. Cloud-only AI turns reading and reasoning into a rental, where one quiet policy update or government phone call changes what millions are allowed to ask.
+Regulators complain that once weights go public, nobody can recall them or edit their answers from headquarters. That is the whole point. A book on your shelf doesn't rewrite itself overnight after an election. Lock AI inside cloud logins and inquiry becomes a subscription, where one quiet policy tweak or official phone call changes what millions of people are allowed to ask.
 
-If someone uses software for fraud or violence, punish the crime, not the math. An individual's mistake with an open tool can be challenged in public; a censor's mistake becomes law for everyone.
+Prosecute fraud. Prosecute violence. Leave the numbers alone.

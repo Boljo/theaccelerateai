@@ -1,16 +1,12 @@
 ---
 title: "Aligned With Whom?"
-subtitle: "Before letting agencies and corporate boards align AI, check their actual record."
+subtitle: "Before handing security agencies and corporate boards a veto over human inquiry, check what they did with the last one."
 author: "Boljo"
 date: "2026-11-14"
 ---
 
-"Aligning AI with human values" sounds harmless until you ask which humans get the red pen.
+Everyone nods along to "aligning AI with human values" until someone asks which humans get the red pen. There is no single rulebook for eight billion people. Neighbors argue every day over war, taxes, faith, medicine, and speech. What a reporter calls journalism, an intelligence agency calls a leak. A federal board that certifies models before release has nothing to do with math. It appoints an official censor over the software people use to work and think.
 
-Free societies do not share a single rulebook. People disagree fiercely on war, taxes, religion, medicine, and protest. What a journalist calls vital public disclosure, an intelligence bureau calls a security threat.
+Pull the applicants' file before hiring them. Over the last fifty years, security agencies have wiretapped their own citizens without warrants, lied countries into wars, hidden official abuses behind classification stamps, and leaned on platforms to kill inconvenient stories. Corporate boards hungry for state contracts folded every time a merger or margin was on the line.
 
-When officials and tech executives propose a national board to certify frontier models, they are not solving a math problem. They are deciding which institutions get veto power over the software people use to read, code, and reason.
-
-Check the applicants' actual record before hiring them. Over the past half-century, modern security agencies have run warrantless domestic surveillance, misled citizens into foreign wars, buried official misconduct behind classification stamps, and quietly pressured platforms to throttle lawful dissent. Corporate boards reliant on state contracts and regulatory favors have complied whenever their margins were threatened.
-
-Those same offices and boardrooms will not suddenly become neutral guardians of human thought. You do not tame concentrated power by writing a nobler mission statement for the censor. You scatter it across thousands of open, local models that no single board can capture or mute.
+Putting those same offices in charge of AI won't make them honest. Better a noisy world of open models running on local machines, steered by the people using them, than one polite voice pre-approved by the state.

@@ -1,5 +1,5 @@
-The Accelerate AI Project exists to make a clear case for open models, personal hardware, and faster scientific progress. Much of today's policy debate treats capable software as a hazard to lock behind licenses rather than a general-purpose tool anyone should be able to inspect and run.
+Most public debate around artificial intelligence starts from fear and asks how fast lawmakers can license the models and cap the hardware. The Accelerate AI Project argues for the opposite path: open weights, unlocked personal hardware, and faster science.
 
-Tools for research, medicine, code, and inquiry are too foundational to entrust to government agencies or corporate boards. Give a handful of institutions legal custody over who may train, publish, or query modern models, and safety oversight reliably turns into cartel protection and quiet censorship.
+Software for writing, coding, medicine, and research is becoming basic equipment for thought. Once a few agencies and cloud vendors get the power to decide who can train a model, share weights, or ask a question, safety rules quickly become a polite cover for protecting incumbents and policing speech.
 
-This site is independent and unaffiliated with any lab, fund, or company. Every page lives on [GitHub](https://github.com/Boljo/theaccelerateai), and anyone who wants to challenge a claim or sharpen an argument is welcome to open a pull request.
+This project has no ties to any lab, fund, or company. Every page lives on [GitHub](https://github.com/Boljo/theaccelerateai). If you think a claim is wrong or a line can be made sharper, open a pull request.

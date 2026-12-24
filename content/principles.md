@@ -1,31 +1,31 @@
-Five operational rules separate tools that answer to their users from systems rationed by gatekeepers.
+Software either answers to the person at the keyboard or to whoever grants access. These five lines decide which one we get.
 
-## Open weights
+## Keep weights open
 
-A black box behind an API asks for faith; published weights permit verification.
+A model hidden on a remote server forces everyone to take its safety claims on trust. Scrutiny only counts when outsiders can download the weights and test them for themselves.
 
-> **Rule:** Release weights, benchmarks, and training details so outsiders can audit behavior firsthand.
+> **Rule:** Never restrict publishing model weights, and require public parameters and reproducible tests before trusting any safety claim.
 
-## Unrationed hardware
+## Leave hardware unlocked
 
-Your judgment stays yours only when the silicon on your desk answers to nobody else.
+Open software means little if you need a permit to buy the chips that run it, or if the hardware on your desk reports back to someone else.
 
-> **Rule:** Keep chips general-purpose — no compute caps, registration, remote telemetry, or kill switches.
+> **Rule:** Keep consumer and research chips general-purpose, with no FLOP caps, buyer registries, built-in surveillance, or kill switches.
 
-## Punish acts, not math
+## Prosecute harm rather than code
 
-Fraud, theft, and violence are crimes regardless of the tool; general-purpose code and equations are not.
+Fraud, extortion, and assault are already illegal no matter what tool someone uses. Outlawing open code and math stops honest builders while criminals ignore the ban anyway.
 
-> **Rule:** Enforce existing law against concrete harms and reject prior restraint on software.
+> **Rule:** Hold individuals legally responsible for the harm they cause, and reject licensing or bans on writing, training, and sharing software.
 
-## Pluralism over single alignment
+## Refuse an official worldview
 
-No bureau or corporate committee is wise enough to hardcode one worldview for eight billion people.
+Science and free culture advance by questioning consensus. Baking one approved set of answers into every model turns today's blind spots into permanent limits on what anyone can explore.
 
-> **Rule:** Protect an open market of competing, user-steerable models instead of mandated orthodoxy.
+> **Rule:** Let competing models reflect different values and assumptions, and leave final control over a model's behavior with the person running it.
 
-## Count delay as harm
+## Count the cost of waiting
 
-Regulatory pauses are never free while preventable disease, error, and scarcity remain unsolved.
+Officials get blamed for visible accidents, never for the quiet deaths caused by breakthroughs they delayed. That incentive pushes bureaucracies to stall even when waiting costs far more lives.
 
-> **Rule:** Weigh missed diagnoses and postponed discoveries alongside hypothetical risks before restricting deployment.
+> **Rule:** Judge every proposed restriction against the cures and breakthroughs lost by waiting, not only the dangers it claims to prevent.

@@ -1,16 +1,12 @@
 ---
-title: "Why Compute Moratoria Fail"
-subtitle: "Since no sovereign nation will pause, domestic restrictions disarm only ordinary citizens."
+title: "Nobody Is Stopping"
+subtitle: "Beijing has 1.4 billion people to serve, and Western militaries never pause. Only regular citizens ever get frozen out."
 author: "Boljo"
 date: "2026-12-12"
 ---
 
-You cannot enforce a nuclear non-proliferation treaty on matrix multiplication. Enriching uranium takes sprawling centrifuge halls with unmistakable radiation signatures; machine learning runs on commodity silicon across tens of millions of devices, with software efficiency multiplying every year.
+Nuclear treaties work because enriching uranium takes centrifuge halls you can photograph from orbit. Machine learning is just multiplication. It runs on gaming cards and office servers already scattered across millions of rooms, while sharper algorithms cut the hardware bill every year. Washington's chip ban proved that by accident: starving Chinese labs of top GPUs didn't freeze them. Scarcity forced tighter engineering and produced some of the strongest open models on earth.
 
-Export blockades already proved how fast code routes around hardware scarcity. Cutting off top-end chips to Chinese labs did not freeze capability — it forced leaner architectures and produced some of the strongest open-weight models on earth.
+Why would Beijing stop now? A country of 1.4 billion people with an aging workforce needs automated industry and better clinical tools, not a self-imposed freeze. China won't stall its own labs to humor Western doomsday panels — and for the people living there, it is dead right not to.
 
-Nor does China, India, or any rising nation have a reason to pause. For 1.4 billion people managing an aging workforce while expanding clinical care, manufacturing, and science, capable computation is material progress. China will not stop to soothe speculative Western threat models — and for its citizens' welfare, it is completely right not to.
-
-Western militaries and intelligence agencies are not stopping either; every regulatory draft carves out national-security exemptions before the ink dries.
-
-Drop the fiction of a global freeze and a domestic slowdown means only one thing: states and monopolies keep scaling behind closed doors, while ordinary citizens, researchers, and small builders are disarmed.
+Western militaries aren't pausing either. Every draft bill in Washington and Brussels exempts defense and intelligence work on page one. There is no global freeze on offer. Never was. A domestic pause just locks out independent builders and citizens while states and defense contractors keep scaling behind closed doors.

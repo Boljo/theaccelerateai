@@ -1,7 +1,7 @@
-No nation is pausing artificial intelligence. The only choice is whether anyone can run it, or states and monopolies ration it.
+No country is stopping artificial intelligence. Either you can run it on your own machine, or you rent it on someone else's terms.
 
-Machine doom is untestable; abused power is historical fact.
+Prophecies of rogue superintelligence cannot be tested. We already know what states and monopolies do once competition is illegal.
 
-No government or cartel can be trusted to license thought.
+No committee is wise or honest enough to decide what eight billion people can ask a computer.
 
-Only the comfortable want answers to arrive late.
+A ten-year pause sounds cautious only to people who aren't waiting for a cure.

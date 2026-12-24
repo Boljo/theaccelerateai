@@ -1,33 +1,33 @@
-Calls to restrict artificial intelligence dodge one question: *who keeps it when everyone else needs permission?* Capable AI won't vanish; you either own it, or rent it from those writing the rules.
+Every push to restrict artificial intelligence skips the obvious question: *who still gets to run it once everyone else needs a license?* Laws never erase a discovery. They only decide who holds the monopoly.
 
-## 1. Untestable doom makes bad law
+## 1. Prophecies make bad law
 
-Superintelligence doom cannot be falsified: when models fail, disaster is "coming soon"; when they behave, they're "faking it." Protected monopolies have a centuries-long record of abuse. Never trade real freedom to fight an untestable story.
+Predictions of AI extinction are built so no evidence can disprove them. If a model stumbles, disaster is always two years out. If it behaves, it must be scheming. Never hand sweeping power to the state over a claim no test can refute.
 
-## 2. Caps build cartels, not safety
+## 2. Compute caps lock in a cartel
 
-Compute caps don't stop AI — they hand it to state contractors and three corporate labs by pricing out startups, researchers, and open-source builders. When market leaders beg for regulation, they're building a moat, not a brake.
+Training thresholds and mandatory licenses leave defense contractors and giant cloud labs standing while shutting out universities, startups, and open-source teams. Market leaders never lobby governments to slow themselves down. They lobby for rules that make their next competitor illegal.
 
 ## 3. Nobody is stopping
 
-China won't pause, and is right not to: no serious nation freezes science with a billion citizens to serve. Because states everywhere keep building, domestic pauses stop nothing globally. They only disarm the public.
+China will not pause, and it shouldn't. No serious country with over a billion people to heal and educate walks away from faster science. With every major power building anyway, bans at home slow nobody else down. They just disarm your own public while state labs carry on.
 
-## 4. Always ask: aligned with whom?
+## 4. Aligned with whom?
 
-No government bureau or corporate board can be trusted to license human inquiry. When officials demand "aligned" AI, ask *aligned with whom*. Three cloud vendors fold to one phone call; open models don't.
+When officials and executives demand "aligned" AI, they mean aligned with their own interests and taboos. One phone call behind closed doors can bend three cloud companies in an afternoon. Nothing can recall or censor open weights once they run on millions of personal machines.
 
 ## 5. Local compute is free speech
 
-Open weights are code and numbers running on silicon you own. Banning them polices private thought, reducing a basic civil right to whatever a monitored cloud login permits. Punish crimes, not math.
+Open weights are published math running on your own hardware, with nobody logging what you ask. Force everyone through monitored cloud accounts and every rough draft, medical question, or dissenting idea can be tracked and refused. Free speech means little without private compute.
 
-## 6. Delay costs real lives
+## 6. Delay costs lives
 
-A ten-year pause looks harmless only if today's suffering counts for zero. Sixty million people die yearly from diseases faster science and diagnostics can treat. Move slowly if you choose; legislating stagnation denies cures to patients out of time.
+Tens of millions die every year from diseases that faster research and diagnosis could catch or cure. Calling a decade of delay the safe choice treats those deaths as background noise. Wait if you want. Do not make medicine wait while patients run out of time.
 
 ## 7. Secrecy never made software safe
 
-Encryption and Linux became secure because anyone could inspect, break, and patch them. Closed models just hide flaws behind an API. Open weights arm defenders everywhere, leaving no single choke point to capture.
+Linux and modern cryptography got strong because strangers could try to break them in public and fix what failed. Hiding model weights never removes a flaw. It just keeps outsiders from checking the work and concentrates risk in a few central targets.
 
 ---
 
-*Keep weights open, keep silicon unrationed, and trust free people to judge tools for themselves.*
+*Publish the weights, leave personal hardware alone, and let people think and build without asking permission.*

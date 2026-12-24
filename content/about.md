@@ -2,4 +2,4 @@ Most public debate around artificial intelligence starts from fear and asks how 
 
 Software for writing, coding, medicine, and research is becoming basic equipment for thought. Once a few agencies and cloud vendors get the power to decide who can train a model, share weights, or ask a question, safety rules quickly become a polite cover for protecting incumbents and policing speech.
 
-This project has no ties to any lab, fund, or company. Every page lives on [GitHub](https://github.com/Boljo/theaccelerateai). If you think a claim is wrong or a line can be made sharper, open a pull request.
+This project has no ties to any lab, fund, or company. Every page lives on GitHub. If you think a claim is wrong or a line can be made sharper, open a pull request.

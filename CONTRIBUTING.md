@@ -4,14 +4,14 @@ Every page on this site is a plain text file in [`content/`](./content/). If a c
 
 ## Writing a Journal essay
 
-Click **Submit essay via PR** on the [Journal](https://boljo.github.io/theaccelerateai/journal/) page, or add a new file in [`content/journal/`](./content/journal/) named with lowercase words and hyphens (for example, `open-weights-in-clinics.md`):
+Click **Submit essay via PR** on the Journal page (or create a file in [`content/journal/`](./content/journal/)) and name it with lowercase words and hyphens, such as `open-weights-in-clinics.md`:
 
 ```markdown
 ---
 title: "Your Title"
 subtitle: "One clear sentence stating your argument."
 author: "Your Name"
-date: "2026-12-25"
+date: "2026-12-24"
 ---
 
 Your essay in plain Markdown.

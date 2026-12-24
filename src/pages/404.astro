@@ -1,0 +1,19 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { withBase } from '../lib/site.js';
+---
+
+<Layout title="Page not found" description="The requested page could not be found." noindex>
+  <section class="pt-6 sm:pt-12 max-w-[540px]">
+    <p class="index-num">404</p>
+    <h1 class="mt-3 page-title">Page not found.</h1>
+    <p class="mt-5 text-[15.5px] leading-[1.62] tracking-[-0.011em] text-muted">
+      The link may have moved or been renamed in a pull request.
+    </p>
+    <div class="mt-8 flex flex-wrap items-center gap-7 text-[13.5px]">
+      <a href={withBase('/')} class="link-sweep font-medium text-ink">← Home</a>
+      <a href={withBase('/manifesto')} class="link-sweep-quiet text-muted hover:text-ink">Manifesto</a>
+      <a href={withBase('/journal')} class="link-sweep-quiet text-muted hover:text-ink">Journal</a>
+    </div>
+  </section>
+</Layout>

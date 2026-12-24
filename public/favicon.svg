@@ -1,6 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-  <rect width="64" height="64" rx="14" fill="#FFFFFF"/>
-  <circle cx="32.00" cy="32.00" r="25.5" stroke="#111111" stroke-width="3.0" stroke-opacity="0.42"/>
-  <circle cx="34.27" cy="30.35" r="15.5" stroke="#111111" stroke-width="3.4"/>
-  <circle cx="37.82" cy="27.77" r="5.2" fill="#111111"/>
+  <style>
+    .tile { fill: #FFFFFF; stroke: #111111; stroke-opacity: 0.12; }
+    .ring { stroke: #111111; }
+    .core { fill: #111111; }
+    @media (prefers-color-scheme: dark) {
+      .tile { fill: #111111; stroke: #FFFFFF; stroke-opacity: 0.16; }
+      .ring { stroke: #FFFFFF; }
+      .core { fill: #FFFFFF; }
+    }
+  </style>
+  <rect class="tile" x="1" y="1" width="62" height="62" rx="13" stroke-width="2"/>
+  <circle class="ring" cx="32.00" cy="32.00" r="24.5" stroke-width="3.2" stroke-opacity="0.48"/>
+  <circle class="ring" cx="35.07" cy="29.77" r="14.8" stroke-width="3.6"/>
+  <circle class="core" cx="38.15" cy="27.53" r="5.2"/>
 </svg>

@@ -6,12 +6,12 @@ No country is stopping artificial intelligence. Either you can run it on your ow
 
 ---
 
-Every page and essay lives in [`content/`](./content/). To challenge a claim, sharpen a line, or add an essay, edit any file in your browser and open a pull request. See [CONTRIBUTING.md](./CONTRIBUTING.md) for adding to the Journal.
+Every page and essay lives in [`content/`](./content/). To challenge a claim or sharpen a line, edit the file in your browser and open a pull request. To add a Journal essay, see [CONTRIBUTING.md](./CONTRIBUTING.md).
 
 ```sh
 npm install
 npm run dev   # local preview
-npm test      # build + journal, content, and security tests
+npm test      # build and run tests
 ```
 
 [MIT License](./LICENSE)

@@ -1,8 +1,17 @@
 # The Accelerate AI Project
 
-Arguments and short essays for open weights, unlocked personal hardware, and faster science — **[boljo.github.io/theaccelerateai](https://boljo.github.io/theaccelerateai/)**.
+No country is stopping artificial intelligence. Either you can run it on your own machine, or you rent it on someone else's terms.
 
-Every page on the site lives as a plain text file in [`content/`](./content/).
-If a claim is wrong or a line can be made sharper, click any file to edit it in your browser and open a pull request — or read **[CONTRIBUTING.md](./CONTRIBUTING.md)** to add an essay.
+[Read the site →](https://boljo.github.io/theaccelerateai/)
 
-Local preview: `npm install && npm run dev` · [MIT License](./LICENSE)
+---
+
+Every page and essay lives in [`content/`](./content/). To challenge a claim, sharpen a line, or add an essay, edit any file in your browser and open a pull request. See [CONTRIBUTING.md](./CONTRIBUTING.md) for adding to the Journal.
+
+```sh
+npm install
+npm run dev   # local preview
+npm test      # build + journal, content, and security tests
+```
+
+[MIT License](./LICENSE)

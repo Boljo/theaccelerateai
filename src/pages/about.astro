@@ -1,11 +1,11 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
+import Layout from '../components/Layout.astro';
 import GitHubIcon from '../components/GitHubIcon.astro';
 import { Content as AboutContent } from '../../content/about.md';
-import { githubEditUrl, githubRepoUrl, githubPullsUrl } from '../config/site';
+import { githubEditUrl, githubRepoUrl, githubPullsUrl } from '../site.js';
 ---
 
-<BaseLayout
+<Layout
   title="About"
   description="About The Accelerate AI Project."
   editPath="content/about.md"
@@ -53,4 +53,4 @@ import { githubEditUrl, githubRepoUrl, githubPullsUrl } from '../config/site';
       </div>
     </div>
   </article>
-</BaseLayout>
+</Layout>

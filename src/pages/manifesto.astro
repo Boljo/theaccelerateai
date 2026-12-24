@@ -1,9 +1,8 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
+import Layout from '../components/Layout.astro';
 import GitHubIcon from '../components/GitHubIcon.astro';
 import * as manifestoDoc from '../../content/manifesto.md';
-import { parseSplitMarkdown } from '../utils/markdown';
-import { githubEditUrl } from '../config/site';
+import { parseSplitMarkdown, githubEditUrl } from '../site.js';
 
 const { introHtml, sections, codaHtml } = parseSplitMarkdown(
   await manifestoDoc.compiledContent()
@@ -11,7 +10,7 @@ const { introHtml, sections, codaHtml } = parseSplitMarkdown(
 const editUrl = githubEditUrl('content/manifesto.md');
 ---
 
-<BaseLayout
+<Layout
   title="Manifesto"
   description="Seven arguments on evidence, institutional power, and open artificial intelligence."
   editPath="content/manifesto.md"
@@ -96,4 +95,4 @@ const editUrl = githubEditUrl('content/manifesto.md');
       </footer>
     )}
   </article>
-</BaseLayout>
+</Layout>

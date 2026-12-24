@@ -1,9 +1,8 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
+import Layout from '../components/Layout.astro';
 import GitHubIcon from '../components/GitHubIcon.astro';
 import * as principlesDoc from '../../content/principles.md';
-import { parseSplitMarkdown } from '../utils/markdown';
-import { githubEditUrl } from '../config/site';
+import { parseSplitMarkdown, githubEditUrl } from '../site.js';
 
 const { introHtml, sections } = parseSplitMarkdown(
   await principlesDoc.compiledContent()
@@ -11,7 +10,7 @@ const { introHtml, sections } = parseSplitMarkdown(
 const editUrl = githubEditUrl('content/principles.md');
 ---
 
-<BaseLayout
+<Layout
   title="Principles"
   description="Five lines for open weights, unlocked personal hardware, and accountable law."
   editPath="content/principles.md"
@@ -87,4 +86,4 @@ const editUrl = githubEditUrl('content/principles.md');
       ))}
     </div>
   </article>
-</BaseLayout>
+</Layout>

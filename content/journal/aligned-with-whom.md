@@ -1,6 +1,7 @@
 ---
 title: "Aligned With Whom?"
 subtitle: "Before letting agencies and corporate boards align AI, check their actual record."
+author: "Boljo"
 date: "2026-11-14"
 ---
 

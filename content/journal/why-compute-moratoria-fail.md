@@ -1,6 +1,7 @@
 ---
 title: "Why Compute Moratoria Fail"
 subtitle: "Since no sovereign nation will pause, domestic restrictions disarm only ordinary citizens."
+author: "Boljo"
 date: "2026-12-12"
 ---
 

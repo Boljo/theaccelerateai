@@ -25,6 +25,7 @@ export function githubNewEssayUrl(): string {
     '---',
     'title: ""',
     'subtitle: ""',
+    'author: ""',
     `date: "${new Date().toISOString().slice(0, 10)}"`,
     '---',
     '',
@@ -39,6 +40,10 @@ export function githubNewEssayUrl(): string {
 
 export function githubRepoUrl(): string {
   return `https://github.com/${SITE.githubRepo}`;
+}
+
+export function githubPullsUrl(): string {
+  return `https://github.com/${SITE.githubRepo}/pulls`;
 }
 
 export function formatMonthYear(isoDate: string): string {

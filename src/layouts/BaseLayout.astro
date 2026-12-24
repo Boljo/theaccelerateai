@@ -45,9 +45,9 @@ const currentPath = Astro.url.pathname;
     <ClientRouter />
   </head>
   <body class="min-h-screen flex flex-col bg-white text-ink">
-    <Navbar currentPath={currentPath} />
+    <Navbar currentPath={currentPath} editPath={editPath} />
 
-    <main class="flex-1 w-full max-w-[880px] mx-auto px-6 sm:px-10 pt-10 sm:pt-16">
+    <main class="flex-1 w-full max-w-[880px] mx-auto px-6 sm:px-10 pt-10 sm:pt-14">
       <slot />
     </main>
 

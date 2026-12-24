@@ -6,8 +6,8 @@ const journal = defineCollection({
   schema: z.object({
     title: z.string(),
     subtitle: z.string(),
+    author: z.string().default('Boljo'),
     date: z.string(),
-    author: z.string().optional(),
   }),
 });
 

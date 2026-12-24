@@ -1,6 +1,8 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import GitHubIcon from '../components/GitHubIcon.astro';
 import { Content as AboutContent } from '../../content/about.md';
+import { githubEditUrl, githubRepoUrl, githubPullsUrl } from '../config/site';
 ---
 
 <BaseLayout
@@ -15,8 +17,40 @@ import { Content as AboutContent } from '../../content/about.md';
       </h1>
     </div>
 
-    <div class="md:col-span-8 prose prose-editorial">
-      <AboutContent />
+    <div class="md:col-span-8">
+      <div class="prose prose-editorial">
+        <AboutContent />
+      </div>
+
+      <div class="mt-10 pt-6 border-t border-line flex flex-wrap items-center gap-6 font-sans text-[13px]">
+        <a
+          href={githubEditUrl('content/about.md')}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-1.5 font-medium text-ink"
+        >
+          <GitHubIcon class="w-3.5 h-3.5" />
+          <span class="link-sweep">Edit this page via PR</span>
+        </a>
+        <a
+          href={githubPullsUrl()}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-1.5 text-muted hover:text-ink transition-colors"
+        >
+          <GitHubIcon class="w-3.5 h-3.5" />
+          <span class="link-sweep-quiet">Open pull requests</span>
+        </a>
+        <a
+          href={githubRepoUrl()}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-1.5 text-muted hover:text-ink transition-colors"
+        >
+          <GitHubIcon class="w-3.5 h-3.5" />
+          <span class="link-sweep-quiet">Repository</span>
+        </a>
+      </div>
     </div>
   </article>
 </BaseLayout>

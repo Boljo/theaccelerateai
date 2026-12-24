@@ -1,6 +1,7 @@
 ---
 title: "Falsifiability and Catastrophic Risk"
 subtitle: "Threat models that no evidence can disprove have no place in law."
+author: "Boljo"
 date: "2026-12-03"
 ---
 

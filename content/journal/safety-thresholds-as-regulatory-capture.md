@@ -1,6 +1,7 @@
 ---
 title: "Safety Thresholds as Regulatory Capture"
 subtitle: "Why compute licensing leaves cloud monopolies untouched while pricing out open weights."
+author: "Boljo"
 date: "2026-12-20"
 ---
 

@@ -1,6 +1,7 @@
 ---
 title: "The Human Cost of Delay"
 subtitle: "Delaying medical and scientific tools kills quietly, even without a regulator's signature."
+author: "Boljo"
 date: "2026-11-02"
 ---
 

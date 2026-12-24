@@ -1,7 +1,8 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import GitHubIcon from '../../components/GitHubIcon.astro';
 import { getCollection, render } from 'astro:content';
-import { withBase, formatMonthYear } from '../../config/site';
+import { withBase, formatMonthYear, githubEditUrl } from '../../config/site';
 
 export async function getStaticPaths() {
   const essays = (await getCollection('journal')).sort(
@@ -21,6 +22,7 @@ export async function getStaticPaths() {
 const { entry, prevEssay, nextEssay } = Astro.props;
 const { Content } = await render(entry);
 const repoPath = entry.filePath || `content/journal/${entry.id}.md`;
+const editUrl = githubEditUrl(repoPath);
 const wordCount = (entry.body || '').split(/\s+/).filter(Boolean).length;
 const readMins = Math.max(1, Math.round(wordCount / 210));
 ---
@@ -52,21 +54,46 @@ const readMins = Math.max(1, Math.round(wordCount / 210));
     </header>
 
     <div class="pt-8 sm:pt-12 grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8 items-start">
-      <aside class="md:col-span-3 md:sticky md:top-10 font-sans text-[12.5px] tabular-nums text-subtle flex md:flex-col gap-3 md:gap-1.5">
+      <aside class="md:col-span-3 md:sticky md:top-24 font-sans text-[12.5px] tabular-nums text-subtle flex flex-wrap md:flex-col gap-x-3 gap-y-1.5">
+        <span class="text-ink font-medium">By {entry.data.author}</span>
+        <span class="md:hidden">·</span>
         <time datetime={entry.data.date}>{formatMonthYear(entry.data.date)}</time>
         <span class="md:hidden">·</span>
         <span>{readMins} min read</span>
+        <a
+          href={editUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="w-full md:w-auto mt-1 md:mt-3 inline-flex items-center gap-1.5 text-[12px] text-muted hover:text-ink transition-colors"
+        >
+          <GitHubIcon class="w-3.5 h-3.5" />
+          <span class="link-sweep-quiet">Edit essay via PR</span>
+        </a>
       </aside>
 
-      <div class="md:col-span-9 prose prose-editorial">
-        <Content />
+      <div class="md:col-span-9">
+        <div class="prose prose-editorial">
+          <Content />
+        </div>
+
+        <div class="mt-10 pt-5 border-t border-line">
+          <a
+            href={editUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 font-sans text-[13px] text-muted hover:text-ink transition-colors"
+          >
+            <GitHubIcon class="w-3.5 h-3.5" />
+            <span class="link-sweep-quiet">Challenge or revise this essay via pull request →</span>
+          </a>
+        </div>
       </div>
     </div>
 
     {(prevEssay || nextEssay) && (
       <nav
         aria-label="Adjacent essays"
-        class="mt-16 sm:mt-20 pt-8 border-t border-line grid grid-cols-1 sm:grid-cols-2 gap-8"
+        class="mt-14 sm:mt-16 pt-8 border-t border-line grid grid-cols-1 sm:grid-cols-2 gap-8"
       >
         <div>
           {prevEssay && (

@@ -1,6 +1,7 @@
 ---
 title: "Open Weights and Prior Restraint"
 subtitle: "Publishing model weights and running math on your own hardware is speech."
+author: "Boljo"
 date: "2026-11-24"
 ---
 

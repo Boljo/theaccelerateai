@@ -1,11 +1,13 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import HuygensMark from '../components/HuygensMark.astro';
+import GitHubIcon from '../components/GitHubIcon.astro';
 import * as homeDoc from '../../content/home.md';
 import { parseHomeMarkdown } from '../utils/markdown';
-import { withBase } from '../config/site';
+import { withBase, githubEditUrl } from '../config/site';
 
 const { thesisHtml, axioms } = parseHomeMarkdown(await homeDoc.compiledContent());
+const homeEditUrl = githubEditUrl('content/home.md');
 ---
 
 <BaseLayout editPath="content/home.md">
@@ -24,6 +26,15 @@ const { thesisHtml, axioms } = parseHomeMarkdown(await homeDoc.compiledContent()
           <a href={withBase('/journal')} class="link-sweep-quiet text-muted hover:text-ink">
             Journal
           </a>
+          <a
+            href={homeEditUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-1.5 text-muted hover:text-ink transition-colors"
+          >
+            <GitHubIcon class="w-3.5 h-3.5" />
+            <span class="link-sweep-quiet">Edit via PR</span>
+          </a>
         </div>
       </div>
 
@@ -35,10 +46,22 @@ const { thesisHtml, axioms } = parseHomeMarkdown(await homeDoc.compiledContent()
     {axioms.length > 0 && (
       <div class="mt-14 sm:mt-20 border-t border-ink border-b border-b-line grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-line">
         {axioms.map((axiomHtml, idx) => (
-          <div class="py-6 md:py-7 md:px-6 first:md:pl-0 last:md:pr-0 flex md:flex-col gap-4 md:gap-3 items-baseline">
-            <span class="font-sans text-[11px] font-medium tabular-nums tracking-[0.08em] text-subtle shrink-0">
-              {String(idx + 1).padStart(2, '0')}
-            </span>
+          <div class="group py-6 md:py-7 md:px-6 first:md:pl-0 last:md:pr-0 flex flex-col gap-3">
+            <div class="flex items-center justify-between">
+              <span class="font-sans text-[11px] font-medium tabular-nums tracking-[0.08em] text-subtle">
+                {String(idx + 1).padStart(2, '0')}
+              </span>
+              <a
+                href={homeEditUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                title="Edit this statement via GitHub pull request"
+                aria-label="Edit this statement via GitHub pull request"
+                class="text-subtle/50 hover:text-ink transition-colors"
+              >
+                <GitHubIcon class="w-3.5 h-3.5" />
+              </a>
+            </div>
             <p
               class="font-sans text-[14.5px] leading-[1.55] tracking-[-0.01em] text-body"
               set:html={axiomHtml}

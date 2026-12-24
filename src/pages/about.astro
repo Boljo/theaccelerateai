@@ -1,0 +1,22 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { Content as AboutContent } from '../../content/about.md';
+---
+
+<BaseLayout
+  title="About"
+  description="About The Accelerate AI Project."
+  editPath="content/about.md"
+>
+  <article class="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-10 items-baseline pt-2">
+    <div class="md:col-span-4">
+      <h1 class="font-serif text-[2.65rem] sm:text-[3.5rem] font-normal leading-[1.0] tracking-[-0.022em] text-ink">
+        About
+      </h1>
+    </div>
+
+    <div class="md:col-span-8 prose prose-editorial">
+      <AboutContent />
+    </div>
+  </article>
+</BaseLayout>

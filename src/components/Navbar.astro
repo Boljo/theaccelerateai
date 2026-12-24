@@ -1,0 +1,62 @@
+---
+import HuygensMark from './HuygensMark.astro';
+import { SITE, withBase } from '../config/site';
+
+interface Props {
+  currentPath?: string;
+}
+
+const { currentPath = '/' } = Astro.props;
+
+const navItems = [
+  { label: 'Manifesto', href: '/manifesto' },
+  { label: 'Principles', href: '/principles' },
+  { label: 'Journal', href: '/journal' },
+  { label: 'About', href: '/about' },
+];
+
+function isActive(href: string, current: string): boolean {
+  const cleanCurrent = current.replace(/\/+$/, '') || '/';
+  const target = withBase(href).replace(/\/+$/, '') || '/';
+  return cleanCurrent === target || cleanCurrent.startsWith(`${target}/`);
+}
+---
+
+<header
+  style="view-transition-name: site-header"
+  class="w-full max-w-[880px] mx-auto px-6 sm:px-10 pt-7 sm:pt-10 pb-5 border-b border-line"
+>
+  <div class="flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
+    <a
+      href={withBase('/')}
+      class="group inline-flex items-center gap-2.5 font-sans text-[13.5px] font-medium tracking-[-0.012em] text-ink"
+    >
+      <HuygensMark variant="icon" />
+      <span>{SITE.name}</span>
+    </a>
+
+    <nav class="flex items-center gap-5 sm:gap-7" aria-label="Primary">
+      {navItems.map((item) => {
+        const active = isActive(item.href, currentPath);
+        return (
+          <a
+            href={withBase(item.href)}
+            aria-current={active ? 'page' : undefined}
+            class:list={[
+              'relative py-0.5 font-sans text-[13.5px] tracking-[-0.008em] transition-colors duration-150',
+              active ? 'text-ink font-medium' : 'text-muted hover:text-ink',
+            ]}
+          >
+            {item.label}
+            {active && (
+              <span
+                transition:name="nav-indicator"
+                class="pointer-events-none absolute -bottom-[4px] left-0 right-0 h-[1px] bg-ink"
+              />
+            )}
+          </a>
+        );
+      })}
+    </nav>
+  </div>
+</header>

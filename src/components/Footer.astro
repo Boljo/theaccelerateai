@@ -1,0 +1,35 @@
+---
+import { SITE, githubEditUrl, githubRepoUrl } from '../config/site';
+
+interface Props {
+  editPath?: string;
+}
+
+const { editPath } = Astro.props;
+---
+
+<footer class="w-full max-w-[880px] mx-auto px-6 sm:px-10 pt-7 pb-14 mt-20 sm:mt-28 border-t border-line">
+  <div class="flex flex-wrap items-center justify-between gap-4 font-sans text-[12.5px] text-subtle">
+    <span>{SITE.name}</span>
+    <div class="flex items-center gap-5">
+      {editPath && (
+        <a
+          href={githubEditUrl(editPath)}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="link-sweep-quiet hover:text-ink"
+        >
+          Open text — edit via pull request
+        </a>
+      )}
+      <a
+        href={githubRepoUrl()}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="link-sweep-quiet hover:text-ink"
+      >
+        GitHub
+      </a>
+    </div>
+  </div>
+</footer>

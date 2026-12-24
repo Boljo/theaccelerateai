@@ -1,0 +1,16 @@
+import { defineCollection, z } from 'astro:content';
+import { glob } from 'astro/loaders';
+
+const journal = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './content/journal' }),
+  schema: z.object({
+    title: z.string(),
+    subtitle: z.string(),
+    date: z.string(),
+    author: z.string().optional(),
+  }),
+});
+
+export const collections = {
+  journal,
+};

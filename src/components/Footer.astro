@@ -7,11 +7,23 @@ interface Props {
 }
 
 const { editPath } = Astro.props;
+const licenseUrl = `${githubRepoUrl()}/blob/main/LICENSE`;
 ---
 
 <footer class="w-full max-w-[880px] mx-auto px-6 sm:px-10 pt-7 pb-14 mt-20 sm:mt-28 border-t border-line">
   <div class="flex flex-wrap items-center justify-between gap-4 font-sans text-[12.5px] text-subtle">
-    <span>{SITE.name}</span>
+    <div class="flex items-center gap-3">
+      <span>{SITE.name}</span>
+      <span>·</span>
+      <a
+        href={licenseUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="link-sweep-quiet hover:text-ink"
+      >
+        MIT License
+      </a>
+    </div>
     <div class="flex flex-wrap items-center gap-5">
       {editPath && (
         <a

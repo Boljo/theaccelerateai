@@ -1,13 +1,26 @@
 # The Accelerate AI Project
 
 Essays and arguments for open artificial intelligence.
+Live at **[boljo.github.io/theaccelerateai](https://boljo.github.io/theaccelerateai/)**.
 
-## Development
+## Repository Layout
+
+- [`content/`](./content/) — All published text (`home.md`, `manifesto.md`, `principles.md`, `about.md`, and `content/journal/*.md`).
+- [`src/`](./src/) — Astro templates, typography, and layout components.
+- [`scripts/validate.mjs`](./scripts/validate.mjs) — Automated Markdown, frontmatter, and build-route validator run in CI.
+
+## Local Development
 
 ```bash
-npm install
-npm run dev
-npm run build
+npm ci
+npm run dev    # Start local dev server at http://localhost:4321
+npm test       # Validate Markdown schemas and verify production build
 ```
 
-All text lives as Markdown in [`content/`](./content/). Edits and new essays are welcome via pull request.
+## Contributing
+
+Edits, counterarguments, and new Journal essays are welcome via pull request. See **[CONTRIBUTING.md](./CONTRIBUTING.md)** for file conventions and PR rules.
+
+## License
+
+Released under the **[MIT License](./LICENSE)**.

@@ -3,10 +3,13 @@
   "type": "module",
   "version": "1.0.0",
   "description": "The Accelerate AI Project",
+  "license": "MIT",
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
-    "preview": "astro preview"
+    "preview": "astro preview",
+    "validate": "node scripts/validate.mjs",
+    "test": "node scripts/validate.mjs && ASTRO_TELEMETRY_DISABLED=1 astro build && node scripts/validate.mjs"
   },
   "dependencies": {
     "@astrojs/tailwind": "^5.1.5",

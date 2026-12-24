@@ -91,10 +91,6 @@
   animation: 210ms cubic-bezier(0.22, 1, 0.36, 1) 25ms both astroFadeIn;
 }
 
-::view-transition-group(site-header) {
-  animation-duration: 0ms;
-}
-
 ::view-transition-group(nav-indicator) {
   animation-duration: 260ms;
   animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);

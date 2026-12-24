@@ -1,15 +1,11 @@
 import { defineConfig } from 'astro/config';
 import tailwind from '@astrojs/tailwind';
+import { normalizeBasePath } from './src/lib/site.js';
 
-const site = process.env.SITE_URL || 'https://boljo.github.io';
-const base = process.env.BASE_PATH || '/';
+const siteUrl = new URL(process.env.SITE_URL || 'https://boljo.github.io');
 
 export default defineConfig({
-  site,
-  base,
-  integrations: [
-    tailwind({
-      applyBaseStyles: false,
-    }),
-  ],
+  site: siteUrl.origin,
+  base: normalizeBasePath(process.env.BASE_PATH ?? siteUrl.pathname) || '/',
+  integrations: [tailwind({ applyBaseStyles: false })],
 });

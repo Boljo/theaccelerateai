@@ -1,44 +1,39 @@
 ---
-import Layout from '../../components/Layout.astro';
+import Layout from '../../layouts/Layout.astro';
 import GitHubIcon from '../../components/GitHubIcon.astro';
 import { getCollection, render } from 'astro:content';
-import { withBase, formatMonthYear, githubEditUrl } from '../../site.js';
+import { withBase, formatMonthYear, sortJournalEntries, githubEditUrl } from '../../lib/site.js';
 
 export async function getStaticPaths() {
-  const essays = (await getCollection('journal')).sort(
-    (a, b) => new Date(b.data.date).getTime() - new Date(a.data.date).getTime()
-  );
-
+  const essays = sortJournalEntries(await getCollection('journal'));
   return essays.map((entry, idx) => ({
     params: { slug: entry.id },
     props: {
       entry,
-      prevEssay: essays[idx + 1] || null,
-      nextEssay: essays[idx - 1] || null,
+      earlierEssay: essays[idx + 1] ?? null,
+      newerEssay: essays[idx - 1] ?? null,
     },
   }));
 }
 
-const { entry, prevEssay, nextEssay } = Astro.props;
+const { entry, earlierEssay, newerEssay } = Astro.props;
 const { Content } = await render(entry);
-const repoPath = entry.filePath || `content/journal/${entry.id}.md`;
+const repoPath = `content/journal/${entry.id}.md`;
 const editUrl = githubEditUrl(repoPath);
-const wordCount = (entry.body || '').split(/\s+/).filter(Boolean).length;
-const readMins = Math.max(1, Math.round(wordCount / 210));
+const words = entry.body?.match(/\S+/g)?.length ?? 0;
+const readMins = Math.max(1, Math.round(words / 210));
 ---
 
 <Layout
   title={entry.data.title}
   description={entry.data.subtitle}
   editPath={repoPath}
+  ogType="article"
 >
   <article>
-    <header class="pb-8 sm:pb-11 border-b border-ink grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8 items-baseline">
+    <header class="page-header pb-8 sm:pb-11 items-baseline">
       <div class="md:col-span-3">
-        <a
-          href={withBase('/journal')}
-          class="link-sweep-quiet font-sans text-[13px] text-subtle hover:text-ink"
-        >
+        <a href={withBase('/journal')} class="link-sweep-quiet text-[13px] text-subtle hover:text-ink">
           ← Journal
         </a>
       </div>
@@ -47,78 +42,63 @@ const readMins = Math.max(1, Math.round(wordCount / 210));
         <h1 class="font-serif text-[2.25rem] sm:text-[3rem] font-normal leading-[1.06] tracking-[-0.02em] text-ink">
           {entry.data.title}
         </h1>
-        <p class="mt-3 font-sans text-[15.5px] sm:text-[16.5px] leading-[1.55] tracking-[-0.012em] text-muted max-w-[50ch]">
-          {entry.data.subtitle}
-        </p>
+        <p class="mt-3 page-lead leading-[1.55] max-w-[50ch]">{entry.data.subtitle}</p>
       </div>
     </header>
 
     <div class="pt-8 sm:pt-12 grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8 items-start">
-      <aside class="md:col-span-3 md:sticky md:top-24 font-sans text-[12.5px] tabular-nums text-subtle flex flex-wrap md:flex-col gap-x-3 gap-y-1.5">
+      <aside
+        aria-label="Essay details"
+        class="md:col-span-3 md:sticky md:top-28 text-[12.5px] tabular-nums text-subtle flex flex-wrap md:flex-col gap-x-3 gap-y-1.5"
+      >
         <span class="text-ink font-medium">By {entry.data.author}</span>
-        <span class="md:hidden">·</span>
+        <span class="md:hidden" aria-hidden="true">·</span>
         <time datetime={entry.data.date}>{formatMonthYear(entry.data.date)}</time>
-        <span class="md:hidden">·</span>
+        <span class="md:hidden" aria-hidden="true">·</span>
         <span>{readMins} min read</span>
-        <a
-          href={editUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="w-full md:w-auto mt-1 md:mt-3 inline-flex items-center gap-1.5 text-[12px] text-muted hover:text-ink transition-colors"
-        >
-          <GitHubIcon class="w-3.5 h-3.5" />
-          <span class="link-sweep-quiet">Edit essay via PR</span>
-        </a>
+        <div class="w-full md:w-auto mt-1 md:mt-3">
+          <a href={editUrl} target="_blank" rel="noopener noreferrer" class="gh-link text-[12px]">
+            <GitHubIcon />
+            <span class="link-sweep-quiet">Edit essay via PR</span>
+          </a>
+        </div>
       </aside>
 
       <div class="md:col-span-9">
-        <div class="prose prose-editorial">
+        <div class="prose-editorial">
           <Content />
         </div>
 
         <div class="mt-10 pt-5 border-t border-line">
-          <a
-            href={editUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="inline-flex items-center gap-2 font-sans text-[13px] text-muted hover:text-ink transition-colors"
-          >
-            <GitHubIcon class="w-3.5 h-3.5" />
+          <a href={editUrl} target="_blank" rel="noopener noreferrer" class="gh-link gap-2 text-[13px]">
+            <GitHubIcon />
             <span class="link-sweep-quiet">Challenge or revise this essay via pull request →</span>
           </a>
         </div>
       </div>
     </div>
 
-    {(prevEssay || nextEssay) && (
+    {(earlierEssay || newerEssay) && (
       <nav
         aria-label="Adjacent essays"
         class="mt-14 sm:mt-16 pt-8 border-t border-line grid grid-cols-1 sm:grid-cols-2 gap-8"
       >
-        <div>
-          {prevEssay && (
-            <a href={withBase(`/journal/${prevEssay.id}`)} class="group block">
-              <span class="font-sans text-[11.5px] text-subtle group-hover:text-ink transition-colors">
-                ← Earlier
-              </span>
-              <span class="mt-1 block font-serif text-[1.35rem] leading-[1.2] text-ink group-hover:opacity-75 transition-opacity">
-                {prevEssay.data.title}
-              </span>
-            </a>
-          )}
-        </div>
-        <div class="sm:text-right">
-          {nextEssay && (
-            <a href={withBase(`/journal/${nextEssay.id}`)} class="group block">
-              <span class="font-sans text-[11.5px] text-subtle group-hover:text-ink transition-colors">
-                Newer →
-              </span>
-              <span class="mt-1 block font-serif text-[1.35rem] leading-[1.2] text-ink group-hover:opacity-75 transition-opacity">
-                {nextEssay.data.title}
-              </span>
-            </a>
-          )}
-        </div>
+        {earlierEssay && (
+          <a href={withBase(`/journal/${earlierEssay.id}`)} class="group block">
+            <span class="text-[11.5px] text-subtle group-hover:text-ink transition-colors">← Earlier</span>
+            <span class="mt-1 block font-serif text-[1.35rem] leading-[1.2] text-ink group-hover:opacity-75 transition-opacity">
+              {earlierEssay.data.title}
+            </span>
+          </a>
+        )}
+        {newerEssay && (
+          <a href={withBase(`/journal/${newerEssay.id}`)} class="group block sm:col-start-2 sm:text-right">
+            <span class="text-[11.5px] text-subtle group-hover:text-ink transition-colors">Newer →</span>
+            <span class="mt-1 block font-serif text-[1.35rem] leading-[1.2] text-ink group-hover:opacity-75 transition-opacity">
+              {newerEssay.data.title}
+            </span>
+          </a>
+        )}
       </nav>
     )}
   </article>

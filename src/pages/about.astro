@@ -1,53 +1,30 @@
 ---
-import Layout from '../components/Layout.astro';
+import Layout from '../layouts/Layout.astro';
 import GitHubIcon from '../components/GitHubIcon.astro';
 import { Content as AboutContent } from '../../content/about.md';
-import { githubEditUrl, githubRepoUrl, githubPullsUrl } from '../site.js';
+import { githubEditUrl, githubRepoUrl } from '../lib/site.js';
 ---
 
-<Layout
-  title="About"
-  description="About The Accelerate AI Project."
-  editPath="content/about.md"
->
+<Layout title="About" description="About The Accelerate AI Project." editPath="content/about.md">
   <article class="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-10 items-baseline pt-2">
-    <div class="md:col-span-4">
-      <h1 class="font-serif text-[2.65rem] sm:text-[3.5rem] font-normal leading-[1.0] tracking-[-0.022em] text-ink">
-        About
-      </h1>
-    </div>
+    <h1 class="md:col-span-4 page-title">About</h1>
 
     <div class="md:col-span-8">
-      <div class="prose prose-editorial">
+      <div class="prose-editorial">
         <AboutContent />
       </div>
 
-      <div class="mt-10 pt-6 border-t border-line flex flex-wrap items-center gap-6 font-sans text-[13px]">
-        <a
-          href={githubEditUrl('content/about.md')}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="inline-flex items-center gap-1.5 font-medium text-ink"
-        >
-          <GitHubIcon class="w-3.5 h-3.5" />
+      <div class="mt-10 pt-6 border-t border-line flex flex-wrap items-center gap-6 text-[13px]">
+        <a href={githubEditUrl('content/about.md')} target="_blank" rel="noopener noreferrer" class="gh-link font-medium text-ink">
+          <GitHubIcon />
           <span class="link-sweep">Edit this page via PR</span>
         </a>
-        <a
-          href={githubPullsUrl()}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="inline-flex items-center gap-1.5 text-muted hover:text-ink transition-colors"
-        >
-          <GitHubIcon class="w-3.5 h-3.5" />
+        <a href={githubRepoUrl('pulls')} target="_blank" rel="noopener noreferrer" class="gh-link">
+          <GitHubIcon />
           <span class="link-sweep-quiet">Open pull requests</span>
         </a>
-        <a
-          href={githubRepoUrl()}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="inline-flex items-center gap-1.5 text-muted hover:text-ink transition-colors"
-        >
-          <GitHubIcon class="w-3.5 h-3.5" />
+        <a href={githubRepoUrl()} target="_blank" rel="noopener noreferrer" class="gh-link">
+          <GitHubIcon />
           <span class="link-sweep-quiet">Repository</span>
         </a>
       </div>

@@ -1,37 +1,27 @@
 ---
-import Layout from '../../components/Layout.astro';
+import Layout from '../../layouts/Layout.astro';
 import GitHubIcon from '../../components/GitHubIcon.astro';
 import { getCollection } from 'astro:content';
-import { withBase, formatMonthYear, githubNewEssayUrl, githubEditUrl } from '../../site.js';
+import { withBase, formatMonthYear, sortJournalEntries, githubNewEssayUrl, githubEditUrl } from '../../lib/site.js';
 
-const essays = (await getCollection('journal')).sort(
-  (a, b) => new Date(b.data.date).getTime() - new Date(a.data.date).getTime()
-);
+const essays = sortJournalEntries(await getCollection('journal'));
 ---
 
 <Layout
   title="Journal"
   description="Short essays on open computation, regulation, geopolitics, and scientific progress."
+  editPath="content/journal"
 >
   <section>
-    <header class="pb-10 sm:pb-12 border-b border-ink grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8 items-end">
-      <div class="md:col-span-5">
-        <h1 class="font-serif text-[2.65rem] sm:text-[3.5rem] font-normal leading-[1.0] tracking-[-0.022em] text-ink">
-          Journal
-        </h1>
-      </div>
+    <header class="page-header sm:pb-12">
+      <h1 class="md:col-span-5 page-title">Journal</h1>
 
       <div class="md:col-span-7 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-        <p class="font-sans text-[15px] leading-[1.6] tracking-[-0.01em] text-muted max-w-[38ch]">
+        <p class="text-[15px] leading-[1.6] tracking-[-0.01em] text-muted max-w-[38ch]">
           Short essays developed in public. Revisions and new drafts are welcome via pull request.
         </p>
-        <a
-          href={githubNewEssayUrl()}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="shrink-0 inline-flex items-center gap-1.5 font-sans text-[13px] font-medium text-ink"
-        >
-          <GitHubIcon class="w-3.5 h-3.5" />
+        <a href={githubNewEssayUrl()} target="_blank" rel="noopener noreferrer" class="gh-link shrink-0 text-[13px] font-medium text-ink">
+          <GitHubIcon />
           <span class="link-sweep">Submit essay via PR</span>
         </a>
       </div>
@@ -40,42 +30,38 @@ const essays = (await getCollection('journal')).sort(
     <div class="ledger-list divide-y divide-line border-b border-line">
       {essays.map((essay, idx) => {
         const num = String(essays.length - idx).padStart(2, '0');
-        const repoPath = essay.filePath || `content/journal/${essay.id}.md`;
         return (
           <article class="ledger-row py-6 sm:py-7 grid grid-cols-1 md:grid-cols-12 gap-y-2 md:gap-x-6 items-baseline">
-            <span class="md:col-span-1 font-sans text-[11.5px] font-medium tabular-nums tracking-[0.08em] text-subtle">
-              {num}
-            </span>
+            <span class="md:col-span-1 index-num">{num}</span>
 
-            <div class="md:col-span-7">
-              <a href={withBase(`/journal/${essay.id}`)} class="group block">
-                <h2 class="font-serif text-[1.5rem] sm:text-[1.65rem] font-normal leading-[1.16] tracking-[-0.015em] text-ink inline-flex items-baseline gap-2">
-                  <span>{essay.data.title}</span>
-                  <span
-                    class="font-sans text-[13px] text-subtle opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-200"
-                    aria-hidden="true"
-                  >
-                    →
-                  </span>
-                </h2>
-                <p class="font-sans text-[14px] sm:text-[14.5px] leading-[1.55] tracking-[-0.008em] text-muted mt-1">
-                  {essay.data.subtitle}
-                </p>
-              </a>
-            </div>
+            <a href={withBase(`/journal/${essay.id}`)} class="md:col-span-7 group block">
+              <h2 class="font-serif text-[1.5rem] sm:text-[1.65rem] font-normal leading-[1.16] tracking-[-0.015em] text-ink">
+                {essay.data.title}
+                <span
+                  aria-hidden="true"
+                  class="inline-block ml-2 font-sans text-[13px] text-subtle opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 group-focus-visible:opacity-100 group-focus-visible:translate-x-0 transition-all duration-200"
+                >
+                  →
+                </span>
+              </h2>
+              <p class="text-[14px] sm:text-[14.5px] leading-[1.55] tracking-[-0.008em] text-muted mt-1">
+                {essay.data.subtitle}
+              </p>
+            </a>
 
-            <div class="md:col-span-4 flex md:flex-col md:items-end justify-between gap-2 font-sans text-[12.5px] text-subtle">
+            <div class="md:col-span-4 flex md:flex-col md:items-end justify-between gap-2 text-[12.5px] text-subtle">
               <div class="flex items-center gap-1.5 tabular-nums">
                 <span class="text-ink font-medium">{essay.data.author}</span>
-                <span>·</span>
+                <span aria-hidden="true">·</span>
                 <time datetime={essay.data.date}>{formatMonthYear(essay.data.date)}</time>
               </div>
               <a
-                href={githubEditUrl(repoPath)}
+                href={githubEditUrl(`content/journal/${essay.id}.md`)}
                 target="_blank"
                 rel="noopener noreferrer"
                 title={`Edit "${essay.data.title}" via GitHub pull request`}
-                class="inline-flex items-center gap-1 text-[11.5px] text-subtle hover:text-ink transition-colors"
+                aria-label={`Edit "${essay.data.title}" via GitHub pull request`}
+                class="gh-link gap-1 text-[11.5px] text-subtle"
               >
                 <GitHubIcon class="w-3 h-3" />
                 <span>Edit PR</span>

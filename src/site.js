@@ -10,10 +10,11 @@ export const SITE = {
 
 /**
  * @param {string} path
+ * @param {string} [baseOverride]
  * @returns {string}
  */
-export function withBase(path) {
-  const base = env.BASE_URL || env.BASE_PATH || '/';
+export function withBase(path, baseOverride) {
+  const base = baseOverride ?? (env.BASE_URL || env.BASE_PATH || '/');
   const cleanBase = base.endsWith('/') ? base.slice(0, -1) : base;
   const cleanPath = path.startsWith('/') ? path : `/${path}`;
   if (cleanPath === '/') {

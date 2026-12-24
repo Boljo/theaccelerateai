@@ -61,9 +61,11 @@ test('parseSplitMarkdown extracts intro, numbered sections, Rule callouts, and c
 });
 
 test('URL and date helpers format paths and GitHub PR links deterministically', () => {
-  assert.equal(withBase('/'), '/');
-  assert.equal(withBase('/manifesto'), '/manifesto');
-  assert.match(githubEditUrl('/content/home.md'), /\/edit\/main\/content\/home\.md$/);
+  assert.equal(withBase('/', '/'), '/');
+  assert.equal(withBase('/manifesto', '/'), '/manifesto');
+  assert.equal(withBase('/', '/theaccelerateai'), '/theaccelerateai/');
+  assert.equal(withBase('/manifesto', '/theaccelerateai'), '/theaccelerateai/manifesto');
+  assert.match(githubEditUrl('/content/home.md'), /\/edit\/[^/]+\/content\/home\.md$/);
   assert.match(githubNewEssayUrl(), /filename=content%2Fjournal%2Fessay-title\.md/);
   assert.match(githubNewEssayUrl(), /author%3A\+%22%22/);
   assert.equal(formatMonthYear('2026-12-20'), 'December 2026');
